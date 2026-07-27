@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="card card-dashboard">
+
+<div class="card-body">
+
+<h5>Instituciones</h5>
+
+<h1>
+
+{{total_clinicas}}
+
+</h1>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card card-dashboard">
+
+<div class="card-body">
+
+<h5>Servicios</h5>
+
+<h1>
+
+{{total_servicios}}
+
+</h1>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card card-dashboard">
+
+<div class="card-body">
+
+<h5>Equipos</h5>
+
+<h1>
+
+{{total_equipos}}
+
+</h1>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card card-dashboard">
+
+<div class="card-body">
+
+<h5>Inspecciones</h5>
+
+<h1>
+
+{{total_inspecciones}}
+
+</h1>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<div class="card card-dashboard">
+
+<div class="card-body">
+
+<canvas id="grafica"></canvas>
+
+</div>
+
+</div>
+
+<script>
+
+new Chart(
+
+document.getElementById("grafica"),
+
+{
+
+type:"bar",
+
+data:{
+
+labels:[
+
+{% for i in inspecciones_por_clinica %}
+
+"{{i.institucion__nombre}}",
+
+{% endfor %}
+
+],
+
+datasets:[{
+
+label:"Inspecciones",
+
+data:[
+
+{% for i in inspecciones_por_clinica %}
+
+{{i.total}},
+
+{% endfor %}
+
+]
+
+}]
+
+}
+
+}
+
+);
+
+</script>
+
+{% endblock %}

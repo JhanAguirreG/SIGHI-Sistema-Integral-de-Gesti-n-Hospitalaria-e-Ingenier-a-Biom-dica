@@ -1,0 +1,123 @@
+<div class="sidebar">
+
+    <div class="logo">
+
+        <h3>SIGHI</h3>
+
+        <small>Sistema Hospitalario</small>
+
+    </div>
+
+    <ul>
+
+        <li>
+
+            <a href="{% url 'dashboard' %}">
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+{% if request.user.perfilusuario.rol == "SUPERADMIN" %}
+
+        <li>
+
+            <a href="{% url 'lista_instituciones' %}">
+
+                Instituciones
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="{% url 'lista_servicios' %}">
+
+                Servicios
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="{% url 'lista_equipos' %}">
+
+                Equipos
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="{% url 'lista_usuarios' %}">
+
+                Usuarios
+
+            </a>
+
+        </li>
+
+{% endif %}
+
+{% if request.user.perfilusuario.rol == "ADMIN_CLINICA" %}
+
+        <li>
+
+            <a href="{% url 'lista_servicios' %}">
+
+                Servicios
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="{% url 'lista_equipos' %}">
+
+                Equipos
+
+            </a>
+
+        </li>
+
+{% endif %}
+
+        <li>
+
+            <a href="{% url 'seleccionar' %}">
+
+                Nueva inspección
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="{% url 'lista_inspecciones' %}">
+
+                Historial
+
+            </a>
+
+        </li>
+
+        <li>
+
+            <a href="{% url 'logout' %}">
+
+                Salir
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>

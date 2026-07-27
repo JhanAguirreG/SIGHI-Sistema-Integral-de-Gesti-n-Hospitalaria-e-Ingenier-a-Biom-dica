@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard Biomédico{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Panel Biomédico</h2>
+
+<p class="text-muted">
+    Institución: <strong>{{ institucion.nombre }}</strong>
+</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card card-kpi">
+            <div class="card-body">
+                <div class="text-muted">Inspecciones realizadas</div>
+                <h2 class="mb-0">{{ total_inspecciones }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex gap-2 mb-4">
+    <a href="{% url 'seleccionar' %}" class="btn btn-dark">Nueva inspección</a>
+    <a href="{% url 'lista_inspecciones' %}" class="btn btn-outline-secondary">Mi historial</a>
+</div>
+
+<div class="card card-kpi">
+    <div class="card-body">
+        <h5 class="mb-3">Inspecciones recientes</h5>
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Servicio</th>
+                    <th>Consecutivo</th>
+                    <th>PDF</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in inspecciones_recientes %}
+                <tr>
+                    <td>{{ i.fecha }}</td>
+                    <td>{{ i.servicio.nombre }}</td>
+                    <td>{{ i.consecutivo }}</td>
+                    <td>
+                        {% if i.pdf %}
+                            <a href="{{ i.pdf.url }}" target="_blank">Ver PDF</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No hay inspecciones recientes.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

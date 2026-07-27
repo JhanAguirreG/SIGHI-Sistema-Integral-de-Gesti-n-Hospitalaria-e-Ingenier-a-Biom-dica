@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    <h3>
+
+                        ¿Eliminar institución?
+
+                    </h3>
+
+                    <p>
+
+                        {{ institucion.nombre }}
+
+                    </p>
+
+                    <form method="post">
+
+                        {% csrf_token %}
+
+                        <button class="btn btn-danger">
+
+                            Sí, eliminar
+
+                        </button>
+
+                        <a
+                        href="{% url 'lista_instituciones' %}"
+                        class="btn btn-secondary">
+
+                            Cancelar
+
+                        </a>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

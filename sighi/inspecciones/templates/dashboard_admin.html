@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard Clínica{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Panel de Clínica</h2>
+
+<p class="text-muted">
+    Institución: <strong>{{ institucion.nombre }}</strong>
+</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card card-kpi">
+            <div class="card-body">
+                <div class="text-muted">Servicios</div>
+                <h2 class="mb-0">{{ total_servicios }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-kpi">
+            <div class="card-body">
+                <div class="text-muted">Equipos</div>
+                <h2 class="mb-0">{{ total_equipos }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-kpi">
+            <div class="card-body">
+                <div class="text-muted">Inspecciones</div>
+                <h2 class="mb-0">{{ total_inspecciones }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card card-kpi">
+    <div class="card-body">
+        <h5 class="mb-3">Inspecciones por servicio</h5>
+        <table class="table table-striped mb-0">
+            <thead>
+                <tr>
+                    <th>Servicio</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in inspecciones_por_servicio %}
+                <tr>
+                    <td>{{ item.servicio__nombre }}</td>
+                    <td>{{ item.total }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="2">No hay datos.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

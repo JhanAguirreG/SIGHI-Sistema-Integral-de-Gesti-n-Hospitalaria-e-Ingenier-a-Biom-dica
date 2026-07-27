@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h3>
+
+¿Eliminar institución?
+
+</h3>
+
+<p>
+
+{{institucion.nombre}}
+
+</p>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<button
+
+class="btn btn-danger"
+
+>
+
+Eliminar
+
+</button>
+
+<a
+
+class="btn btn-secondary"
+
+href="{% url 'lista_instituciones' %}"
+
+>
+
+Cancelar
+
+</a>
+
+</form>
+
+</div>
+
+</div>
+
+{% endblock %}
